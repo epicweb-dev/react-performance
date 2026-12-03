@@ -85,7 +85,7 @@ jobs:
     name: 🧪 Test
     # Browser installation plus solution-app tests can exceed the setup budget.
     timeout-minutes: 30
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: ⬇️ Checkout repo
         uses: actions/checkout@v4
@@ -96,7 +96,12 @@ jobs:
           node-version: 26
 
       - name: 📦 Install dependencies
-        run: npm ci
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
 
       - name: 🎭 Install Playwright browser
         if: ${{ hashFiles('epicshop/test.js') != '' }}
