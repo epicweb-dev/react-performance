@@ -103,9 +103,21 @@ jobs:
             npm install
           fi
 
+      - name: ⎔ Setup Node for Playwright
+        if: ${{ hashFiles('epicshop/test.js') != '' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
       - name: 🎭 Install Playwright browser
         if: ${{ hashFiles('epicshop/test.js') != '' }}
         run: npx playwright install --with-deps chromium
+
+      - name: ⎔ Restore workshop Node version
+        if: ${{ hashFiles('epicshop/test.js') != '' }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: 26
 
       - name: ◭ Generate Prisma clients
         if: ${{ hashFiles('epicshop/test.js') != '' }}
