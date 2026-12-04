@@ -14,7 +14,7 @@ on:
 jobs:
   setup:
     name: 🔧 Setup
-    timeout-minutes: 15
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -35,6 +35,9 @@ jobs:
         env:
           # Kept getting npm ECOMPROMISED errors on windows. This fixed it.
           npm_config_cache: ${{ runner.temp }}/npm-cache
+          npm_config_timing: true
+          NPM_CONFIG_AUDIT: 'false'
+          NPM_CONFIG_FUND: 'false'
           SKIP_PLAYWRIGHT: true
           SKIP_PLAYGROUND: true
         run: |
@@ -45,7 +48,7 @@ jobs:
           while true; do
             echo "::group::epicshop add attempt ${attempt}/${max_attempts}"
             set +e
-            npx --yes epicshop@latest add ${{ github.event.repository.name }}#${{ github.head_ref || github.ref_name }} ./workshop
+            time npx --yes epicshop@latest add ${{ github.event.repository.name }}#${{ github.head_ref || github.ref_name }} ./workshop
             status=$?
             set -e
             echo "::endgroup::"
